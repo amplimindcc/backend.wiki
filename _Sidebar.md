@@ -1,3 +1,3 @@
 Sidebar
 
-*[Controllers](https://github.com/amplimindcc/backend/wiki/Controllers)
+* [Controllers](https://github.com/amplimindcc/backend/wiki/Controllers)
