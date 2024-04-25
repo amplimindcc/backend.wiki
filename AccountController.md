@@ -1,7 +1,7 @@
 Values: 
 > userService
 
-An object using the [userService Class](to be linked)
+An object using the [userService Class](https://github.com/amplimindcc/backend/wiki/UserService)
 
 ***
 
