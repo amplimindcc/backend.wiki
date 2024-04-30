@@ -4,4 +4,5 @@ Sidebar
 * [Controllers](https://github.com/amplimindcc/backend/wiki/Controllers)
   - [AccountController](https://github.com/amplimindcc/backend/wiki/AccountController)
   - [AdminController](https://github.com/amplimindcc/backend/wiki/AccountController)
+  - [AuthController](https://github.com/amplimindcc/backend/wiki/AuthController)
 
