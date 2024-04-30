@@ -4,7 +4,7 @@ The following entries show the function of the controllers used in this project
 * [AdminController](https://github.com/amplimindcc/backend/wiki/AccountController)
 * [AuthController](https://github.com/amplimindcc/backend/wiki/AuthController)
 * [ProjectController](https://github.com/amplimindcc/backend/wiki/ProjectController)
-* SubmissionController
+* [SubmissionController](https://github.com/amplimindcc/backend/wiki/SubmissionController)
 * UserController
 
  
