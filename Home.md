@@ -1,5 +1,7 @@
 Welcome to the backend wiki!
 
+todo: add remaining pages, add setup guide
+
 Entries:
 
 * [Controllers](https://github.com/amplimindcc/backend/wiki/Controllers)
