@@ -13,3 +13,5 @@ Sidebar
 * [Data Objects](https://github.com/amplimindcc/backend/wiki/Data-Objects)
   - [Requests](https://github.com/amplimindcc/backend/wiki/Requests)
   - [Responses]-()
+
+* [Exceptions](https://github.com/amplimindcc/backend/wiki/Exceptions)
