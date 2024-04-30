@@ -8,3 +8,4 @@ Sidebar
   - [ProjectController](https://github.com/amplimindcc/backend/wiki/ProjectController)
   - [SubmissionController](https://github.com/amplimindcc/backend/wiki/SubmissionController)
   - [UserController](https://github.com/amplimindcc/backend/wiki/UserController)
+  - [GlobalExceptionHandler](https://github.com/amplimindcc/backend/wiki/GlobalExceptionHandler)
