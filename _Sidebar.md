@@ -18,3 +18,4 @@ Sidebar
 * [Extensions](https://github.com/amplimindcc/backend/wiki/Extensions)
 
 * [Models](https://github.com/amplimindcc/backend/wiki/Models)
+* [Repositories](https://github.com/amplimindcc/backend/wiki/Repositories)
