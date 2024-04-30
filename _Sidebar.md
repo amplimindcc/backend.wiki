@@ -11,3 +11,4 @@ Sidebar
   - [GlobalExceptionHandler](https://github.com/amplimindcc/backend/wiki/GlobalExceptionHandler)
 
 * [Data Objects](https://github.com/amplimindcc/backend/wiki/Data-Objects)
+  - [Requests](https://github.com/amplimindcc/backend/wiki/Requests)
