@@ -20,3 +20,4 @@ Sidebar
 * [Models](https://github.com/amplimindcc/backend/wiki/Models)
 * [Repositories](https://github.com/amplimindcc/backend/wiki/Repositories)
 * [Services](https://github.com/amplimindcc/backend/wiki/Services)
+* [Storages](https://github.com/amplimindcc/backend/wiki/Storages)
