@@ -10,4 +10,4 @@ Sidebar
   - [UserController](https://github.com/amplimindcc/backend/wiki/UserController)
   - [GlobalExceptionHandler](https://github.com/amplimindcc/backend/wiki/GlobalExceptionHandler)
 
-* [Data Objects (dto)]
+* [Data Objects (dto)](https://github.com/amplimindcc/backend/wiki/Data-Objects)
