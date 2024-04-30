@@ -5,4 +5,5 @@ Sidebar
   - [AccountController](https://github.com/amplimindcc/backend/wiki/AccountController)
   - [AdminController](https://github.com/amplimindcc/backend/wiki/AccountController)
   - [AuthController](https://github.com/amplimindcc/backend/wiki/AuthController)
+  - [ProjectController](https://github.com/amplimindcc/backend/wiki/ProjectController)
 
