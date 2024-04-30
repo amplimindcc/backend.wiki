@@ -8,4 +8,4 @@ The following entries show the function of the controllers used in this project
 * [UserController](https://github.com/amplimindcc/backend/wiki/UserController)
 
  
-* GlobalExceptionHandler
+* [GlobalExceptionHandler](https://github.com/amplimindcc/backend/wiki/GlobalExceptionHandler)
