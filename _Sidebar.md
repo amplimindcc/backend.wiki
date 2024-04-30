@@ -16,3 +16,5 @@ Sidebar
 
 * [Exceptions](https://github.com/amplimindcc/backend/wiki/Exceptions)
 * [Extensions](https://github.com/amplimindcc/backend/wiki/Extensions)
+
+* [Models](https://github.com/amplimindcc/backend/wiki/Models)
