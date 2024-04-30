@@ -2,7 +2,8 @@ Sidebar
 
 [Home](https://github.com/amplimindcc/backend/wiki)
 <details>
-<summary>* [Controllers](https://github.com/amplimindcc/backend/wiki/Controllers)</summary>
+<summary>
+* [Controllers](https://github.com/amplimindcc/backend/wiki/Controllers)</summary>
   - [AccountController](https://github.com/amplimindcc/backend/wiki/AccountController)
   - [AdminController](https://github.com/amplimindcc/backend/wiki/AccountController)
   - [AuthController](https://github.com/amplimindcc/backend/wiki/AuthController)
