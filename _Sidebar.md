@@ -12,7 +12,7 @@ Sidebar
 
 * [Data Objects](https://github.com/amplimindcc/backend/wiki/Data-Objects)
   - [Requests](https://github.com/amplimindcc/backend/wiki/Requests)
-  - [Responses]-()
+  - [Responses](https://github.com/amplimindcc/backend/wiki/Responses)
 
 * [Exceptions](https://github.com/amplimindcc/backend/wiki/Exceptions)
 * [Extensions](https://github.com/amplimindcc/backend/wiki/Extensions)
