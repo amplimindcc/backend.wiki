@@ -15,3 +15,4 @@ Sidebar
   - [Responses]-()
 
 * [Exceptions](https://github.com/amplimindcc/backend/wiki/Exceptions)
+* [Extensions](https://github.com/amplimindcc/backend/wiki/Extensions)
