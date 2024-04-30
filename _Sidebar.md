@@ -1,7 +1,8 @@
 Sidebar
 
 [Home](https://github.com/amplimindcc/backend/wiki)
-* [Controllers](https://github.com/amplimindcc/backend/wiki/Controllers)
+<details>
+<summary>* [Controllers](https://github.com/amplimindcc/backend/wiki/Controllers)</summary>
   - [AccountController](https://github.com/amplimindcc/backend/wiki/AccountController)
   - [AdminController](https://github.com/amplimindcc/backend/wiki/AccountController)
   - [AuthController](https://github.com/amplimindcc/backend/wiki/AuthController)
@@ -9,7 +10,7 @@ Sidebar
   - [SubmissionController](https://github.com/amplimindcc/backend/wiki/SubmissionController)
   - [UserController](https://github.com/amplimindcc/backend/wiki/UserController)
   - [GlobalExceptionHandler](https://github.com/amplimindcc/backend/wiki/GlobalExceptionHandler)
-
+</details>
 * [Data Objects](https://github.com/amplimindcc/backend/wiki/Data-Objects)
   - [Requests](https://github.com/amplimindcc/backend/wiki/Requests)
   - [Responses](https://github.com/amplimindcc/backend/wiki/Responses)
