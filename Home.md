@@ -1,6 +1,6 @@
 Welcome to the backend wiki!
 
-**TODO**: add remaining pages, add setup guide, fill in info
+**TODO**: add remaining pages, add setup guide, fill in info, Reformat subsides to style of Models
 
 Entries:
 
