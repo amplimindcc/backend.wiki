@@ -9,13 +9,13 @@ Sidebar
    <li> <a href="https://github.com/amplimindcc/backend/wiki/ProjectController">ProjectController</a></li>
    <li> <a href="https://github.com/amplimindcc/backend/wiki/SubmissionController">SubmissionController</a></li>
    <li> <a href="https://github.com/amplimindcc/backend/wiki/UserController">UserController</a></li>
-   <li> <a href="https://github.com/amplimindcc/backend/wiki/GlobalExceptionHandler">GlobalExceptionHandler</a></li></ul>
-</details>
+   <li> <a href="https://github.com/amplimindcc/backend/wiki/GlobalExceptionHandler">GlobalExceptionHandler</a></li>
+</ul></details>
 <details>
 <summary><a href="https://github.com/amplimindcc/backend/wiki/Data-Objects">Data Objects</a></summary><ul>
    <li><a href="https://github.com/amplimindcc/backend/wiki/Requests">Requests</a></li>
-   <li><a href="https://github.com/amplimindcc/backend/wiki/Responses">Responses</a></li></ul>
-</details>
+   <li><a href="https://github.com/amplimindcc/backend/wiki/Responses">Responses</a></li>
+</ul></details>
 
 [Exceptions](https://github.com/amplimindcc/backend/wiki/Exceptions)
 
@@ -25,6 +25,8 @@ Sidebar
 
 [Repositories](https://github.com/amplimindcc/backend/wiki/Repositories)
 
-[Services](https://github.com/amplimindcc/backend/wiki/Services)
+<details><summary><a href="https://github.com/amplimindcc/backend/wiki/Services">Services</a></summary><ul>
+  <li><a href="https://github.com/amplimindcc/backend/wiki/UserService">User Service</a></li>
+</ul></details>
 
 [Storages](https://github.com/amplimindcc/backend/wiki/Storages)
