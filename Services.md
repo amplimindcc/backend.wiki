@@ -1,12 +1,12 @@
-### EmailService
+### EmailService(<a href="https://github.com/amplimindcc/backend/blob/main/src/main/kotlin/de/amplimind/codingchallenge/service/EmailService.kt">Jump to code</a>)
 todo
-### GithubService
+### GithubService(<a href="https://github.com/amplimindcc/backend/blob/main/src/main/kotlin/de/amplimind/codingchallenge/service/GitHubService.kt">Jump to code</a>)
 todo
-### InviteTokenExpirationService
+### InviteTokenExpirationService(<a href="https://github.com/amplimindcc/backend/blob/main/src/main/kotlin/de/amplimind/codingchallenge/service/InviteTokenExpirationService.kt">Jump to code</a>)
 todo
-### ProjectService
+### ProjectService(<a href="https://github.com/amplimindcc/backend/blob/main/src/main/kotlin/de/amplimind/codingchallenge/service/ProjectService.kt">Jump to code</a>)
 todo
-### SubmissionService
+### SubmissionService(<a href="https://github.com/amplimindcc/backend/blob/main/src/main/kotlin/de/amplimind/codingchallenge/service/SubmissionService.kt">Jump to code</a>)
 todo
-### UserService
+### UserService(<a href="https://github.com/amplimindcc/backend/blob/main/src/main/kotlin/de/amplimind/codingchallenge/service/UserService.kt">Jump to code</a>)
 todo
