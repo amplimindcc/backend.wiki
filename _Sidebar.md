@@ -34,7 +34,7 @@ Sidebar
 [Repositories](https://github.com/amplimindcc/backend/wiki/Repositories)
 
 <details><summary><a href="https://github.com/amplimindcc/backend/wiki/Services">Services</a></summary><ul>
-  <li><a href="https://github.com/amplimindcc/backend/wiki/UserService">User Service</a></li>
+  <li><a href="https://github.com/amplimindcc/backend/wiki/Services#userservice">User Service</a></li>
 </ul></details>
 
 [Storages](https://github.com/amplimindcc/backend/wiki/Storages)
