@@ -3,7 +3,7 @@ Sidebar
 [Home](https://github.com/amplimindcc/backend/wiki)
 <details>
 <summary> <a href="https://github.com/amplimindcc/backend/wiki/Controllers"> Controllers </a> </summary><ul>
-   <li> <a href="https://github.com/amplimindcc/backend/wiki/AccountController">AccountController</a></li>
+   <li> <a href="https://github.com/amplimindcc/backend/wiki/Controllers#accountcontrollerjump-to-code">AccountController</a></li>
    <li> <a href="https://github.com/amplimindcc/backend/wiki/AccountController">AdminController</a></li>
    <li> <a href="https://github.com/amplimindcc/backend/wiki/AuthController">AuthController</a></li>
    <li> <a href="https://github.com/amplimindcc/backend/wiki/ProjectController">ProjectController</a></li>
