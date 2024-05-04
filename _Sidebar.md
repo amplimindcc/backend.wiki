@@ -34,7 +34,12 @@ Sidebar
 [Repositories](https://github.com/amplimindcc/backend/wiki/Repositories)
 
 <details><summary><a href="https://github.com/amplimindcc/backend/wiki/Services">Services</a></summary><ul>
-  <li><a href="https://github.com/amplimindcc/backend/wiki/Services#userservice">User Service</a></li>
+  <li><a href="https://github.com/amplimindcc/backend/wiki/Services#emailservicejump-to-code">EmailService</a></li>
+  <li><a href="https://github.com/amplimindcc/backend/wiki/Services#githubservicejump-to-code">GithubService</a></li>
+  <li><a href="https://github.com/amplimindcc/backend/wiki/Services#invitetokenexpirationservicejump-to-code">InviteTokenExpirationService</a></li>
+  <li><a href="https://github.com/amplimindcc/backend/wiki/Services#projectservicejump-to-code">ProjectService</a></li>
+  <li><a href="https://github.com/amplimindcc/backend/wiki/Services#submissionservicejump-to-code">SubmissionService</a></li>
+  <li><a href="https://github.com/amplimindcc/backend/wiki/Services#submissionservicejump-to-code">User Service</a></li>
 </ul></details>
 
 [Storages](https://github.com/amplimindcc/backend/wiki/Storages)
