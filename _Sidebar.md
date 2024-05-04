@@ -4,12 +4,12 @@ Sidebar
 <details>
 <summary> <a href="https://github.com/amplimindcc/backend/wiki/Controllers"> Controllers </a> </summary><ul>
    <li> <a href="https://github.com/amplimindcc/backend/wiki/Controllers#accountcontrollerjump-to-code">AccountController</a></li>
-   <li> <a href="https://github.com/amplimindcc/backend/wiki/AccountController">AdminController</a></li>
-   <li> <a href="https://github.com/amplimindcc/backend/wiki/AuthController">AuthController</a></li>
-   <li> <a href="https://github.com/amplimindcc/backend/wiki/ProjectController">ProjectController</a></li>
-   <li> <a href="https://github.com/amplimindcc/backend/wiki/SubmissionController">SubmissionController</a></li>
-   <li> <a href="https://github.com/amplimindcc/backend/wiki/UserController">UserController</a></li>
-   <li> <a href="https://github.com/amplimindcc/backend/wiki/GlobalExceptionHandler">GlobalExceptionHandler</a></li>
+   <li> <a href="https://github.com/amplimindcc/backend/wiki/Controllers#admincontrollerjump-to-code">AdminController</a></li>
+   <li> <a href="https://github.com/amplimindcc/backend/wiki/Controllers#authcontrollerjump-to-code">AuthController</a></li>
+   <li> <a href="https://github.com/amplimindcc/backend/wiki/Controllers#projectcontrollerjump-to-code">ProjectController</a></li>
+   <li> <a href="https://github.com/amplimindcc/backend/wiki/Controllers#submissioncontrollerjump-to-code">SubmissionController</a></li>
+   <li> <a href="https://github.com/amplimindcc/backend/wiki/Controllers#usercontrollerjump-to-code">UserController</a></li>
+   <li> <a href="https://github.com/amplimindcc/backend/wiki/Controllers#globalexceptionhandlerjump-to-code">GlobalExceptionHandler</a></li>
 </ul></details>
 <details>
 <summary><a href="https://github.com/amplimindcc/backend/wiki/Data-Objects">Data Objects</a></summary><ul>
