@@ -43,3 +43,5 @@ Sidebar
 </ul></details>
 
 [Storages](https://github.com/amplimindcc/backend/wiki/Storages)
+
+[Utilities](https://github.com/amplimindcc/backend/wiki/Utils)
