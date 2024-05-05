@@ -1,1 +1,1 @@
-todo
+A collection of Repositories for storing various data, using Spring jpa Repositories
