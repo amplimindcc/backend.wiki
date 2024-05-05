@@ -22,12 +22,13 @@ Sidebar
 [Extensions](https://github.com/amplimindcc/backend/wiki/Extensions)
 
 <details><summary><a href="https://github.com/amplimindcc/backend/wiki/Models">Models</a></summary><ul>
-  <li><a href="https://github.com/amplimindcc/backend/wiki/Models#invitetokenexpiration">InviteTokenExpiration</a></li>
-  <li><a href="https://github.com/amplimindcc/backend/wiki/Models#project">Project</a></li>
-  <li><a href="https://github.com/amplimindcc/backend/wiki/Models#submission">Submission</a></li>
-  <li><a href="https://github.com/amplimindcc/backend/wiki/Models#submissionstates">SubmissionStatus</a></li>
-  <li><a href="https://github.com/amplimindcc/backend/wiki/Models#user">User</a></li>
-  <li><a href="https://github.com/amplimindcc/backend/wiki/Models#userrole">UserRole</a></li>
+  <li><a href="https://github.com/amplimindcc/backend/wiki/Models#invitetokenexpirationjump-to-code">InviteTokenExpiration</a></li>
+  <li><a href="https://github.com/amplimindcc/backend/wiki/Models#projectjump-to-code">Project</a></li>
+  <li><a href="https://github.com/amplimindcc/backend/wiki/Models#submissionjump-to-code">Submission</a></li>
+  <li><a href="https://github.com/amplimindcc/backend/wiki/Models#submissionstatesjump-to-code">SubmissionStatus</a></li>
+  <li><a href="https://github.com/amplimindcc/backend/wiki/Models#userjump-to-code">User</a></li>
+  <li><a href="https://github.com/amplimindcc/backend/wiki/Models#userrolejump-to-code">UserRole</a></li>
+  <li><a href="https://github.com/amplimindcc/backend/wiki/Models#userstatusjump-to-code">UserStatus</a></li>
 
 </ul></details>
 
