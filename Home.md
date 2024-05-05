@@ -5,8 +5,7 @@ Welcome to the backend wiki!
 Navigate the wiki via the sidebar
 
 Requirements:
-JDK 21
-Docker
+JDK 21, Docker
 
 Setup project: 
 
