@@ -1,1 +1,1 @@
-todo
+A collection of exceptions being used for better identification of errors and wrong inputs
