@@ -2,9 +2,12 @@ The following entries show the function of the controllers used in this project
 
 ### AccountController(<a href="https://github.com/amplimindcc/backend/blob/main/src/main/kotlin/de/amplimind/codingchallenge/controller/AccountController.kt">Jump to code</a>)
 
-path:/v1/account/request-password-change/{email}
+path:"/v1/account/request-password-change/{email}"
 
-![pass change](https://github.com/amplimindcc/backend/assets/164369282/9ba36b4f-2be3-4458-a6c5-c864e9165fb1)
+![pass change](https://github.com/amplimindcc/backend/assets/164369282/2be98632-4226-4ef9-9fd3-b654972fb599)
+
+path:"/v1/account/change-password"
+
 
 
 ### AdminController(<a href="https://github.com/amplimindcc/backend/blob/main/src/main/kotlin/de/amplimind/codingchallenge/controller/AdminController.kt">Jump to code</a>)
@@ -33,4 +36,3 @@ todo
 ### GlobalExceptionHandler(<a href="https://github.com/amplimindcc/backend/blob/main/src/main/kotlin/de/amplimind/codingchallenge/controller/exceptionhandler/GlobalExceptionHandler.kt">Jump to code</a>)
 
 todo
-![pass change](https://github.com/amplimindcc/backend/assets/164369282/9ba36b4f-2be3-4458-a6c5-c864e9165fb1)
