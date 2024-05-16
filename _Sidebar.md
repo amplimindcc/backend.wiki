@@ -32,8 +32,12 @@ Sidebar
 
 </ul></details>
 
-[Repositories](https://github.com/amplimindcc/backend/wiki/Repositories)
-
+<details><summary><a href = "https://github.com/amplimindcc/backend/wiki/Repositories">Repositories</a></summary><ul>
+  <li><a href="https://github.com/amplimindcc/backend/wiki/Repositories#invitetokenexpirationrepositoryjump-to-code">InviteTokenExpirationRepository</a></li>
+  <li><a href="https://github.com/amplimindcc/backend/wiki/Repositories#projectrepositoryjump-to-code">ProjectRepository</a></li>
+  <li><a href="https://github.com/amplimindcc/backend/wiki/Repositories#submissionrepositoryjump-to-code">SubmissionRepository</a></li>
+  <li><a href="https://github.com/amplimindcc/backend/wiki/Repositories#userrepositoryjump-to-code">UserRepository</a></li>
+</ul></details>
 <details><summary><a href="https://github.com/amplimindcc/backend/wiki/Services">Services</a></summary><ul>
   <li><a href="https://github.com/amplimindcc/backend/wiki/Services#emailservicejump-to-code">EmailService</a></li>
   <li><a href="https://github.com/amplimindcc/backend/wiki/Services#githubservicejump-to-code">GithubService</a></li>
