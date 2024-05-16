@@ -6,7 +6,40 @@ maybe with mermaid
 
 path:"/v1/account/request-password-change/{email}"
 
-![pass change request](https://github.com/amplimindcc/backend/assets/164369282/7777b9e8-d448-4924-943d-a40936c684fa)
+```mermaid
+sequenceDiagram
+    actor User
+    participant AccountController
+    participant UserService
+    participant ValidationUtils
+    participant UserRepository
+    participant JWTUtils
+    participant EmailService
+    User->>AccountController:requestPasswordReset(email<String>)
+    activate AccountController
+    AccountController->>UserService:requestPasswordReset(email<String>)
+    activate UserService
+    UserService->>ValidationUtils:validateEmail(email<String>)
+    activate ValidationUtils
+    ValidationUtils-->>UserService: 
+    deactivate ValidationUtils
+    UserService->>UserRepository:findByEmail(email<String>)
+    activate UserRepository
+    UserRepository-->>UserService: User
+    deactivate UserRepository
+    UserService->>JWTUtils: createToken(..)
+    activate JWTUtils
+    JWTUtils-->>UserService: token<String>
+    deactivate JWTUtils
+    UserService->>EmailService:sendEmail(email<String>,mailSubject<String>,mailBody<String)
+    activate EmailService
+    EmailService-->>UserService: 
+    deactivate EmailService
+    UserService-->>AccountController: 
+    deactivate UserService
+    AccountController-->>User: ok
+    deactivate AccountController
+```
 
 path:"/v1/account/change-password"
 
@@ -37,7 +70,7 @@ path:v1/user
 
 ```mermaid
 sequenceDiagram
-    participant User
+    Actor User
     participant UserController
     participant UserService
     participant UserUtils
@@ -47,11 +80,15 @@ sequenceDiagram
     UserController->>UserService: requestIsAdmin()
     activate UserService
     UserService->>UserUtils: fetchLoggedInUser()
+    activate UserUtils
     UserUtils-->>UserService: User
+    deactivate UserUtils
     UserService->>UserService: fetchUserInfosForEmail(email<String>)
     activate UserService
     UserService->>UserRepository: findByEmail(email<String>)
+    activate UserRepository
     UserRepository-->>UserService: UserDetails
+    deactivate UserRepository
     UserService-->>UserService:UserInfoResponseDTO
     deactivate UserService
     UserService-->>UserController: IsAdminResponseDTO
