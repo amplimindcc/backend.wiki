@@ -1,5 +1,4 @@
-## Models
-This page shows the models used in the project
+This page shows the models used in the project and any notable information needed to understand their workings
 ***
 
 ### InviteTokenExpiration(<a href="https://github.com/amplimindcc/backend/blob/main/src/main/kotlin/de/amplimind/codingchallenge/model/InviteTokenExpiration.kt">Jump to code</a>)
