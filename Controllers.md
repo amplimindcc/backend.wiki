@@ -8,7 +8,7 @@ path:"/v1/account/request-password-change/{email}"
 
 path:"/v1/account/change-password"
 
-
+![passchange](https://github.com/amplimindcc/backend/assets/164369282/6d95da32-5d98-43df-b6fb-47b7cc0cfe79)
 
 ### AdminController(<a href="https://github.com/amplimindcc/backend/blob/main/src/main/kotlin/de/amplimind/codingchallenge/controller/AdminController.kt">Jump to code</a>)
 
@@ -22,7 +22,6 @@ todo
 ### ProjectController(<a href="https://github.com/amplimindcc/backend/blob/main/src/main/kotlin/de/amplimind/codingchallenge/controller/ProjectController.kt">Jump to code</a>)
 
 todo
-
 
 ### SubmissionController(<a href="https://github.com/amplimindcc/backend/blob/main/src/main/kotlin/de/amplimind/codingchallenge/controller/SubmissionController.kt">Jump to code</a>)
 
