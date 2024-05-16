@@ -33,7 +33,32 @@ todo
 
 ### UserController(<a href="https://github.com/amplimindcc/backend/blob/main/src/main/kotlin/de/amplimind/codingchallenge/controller/UserController.kt">Jump to code</a>)
 
-todo
+path:v1/user
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant UserController
+    participant UserService
+    participant UserUtils
+    participant UserRepository
+    User->>UserController: requestIsAdmin()
+    activate UserController
+    UserController->>UserService: requestIsAdmin()
+    activate UserService
+    UserService->>UserUtils: fetchLoggedInUser()
+    UserUtils-->>UserService: User
+    UserService->>UserService: fetchUserInfosForEmail(email<String>)
+    activate UserService
+    UserService->>UserRepository: findByEmail(email<String>)
+    UserRepository-->>UserService: UserDetails
+    UserService-->>UserService:UserInfoResponseDTO
+    deactivate UserService
+    UserService-->>UserController: IsAdminResponseDTO
+    deactivate UserService
+    UserController-->>User:IsAdminResponseDTO
+    deactivate UserController
+```
  
 ### GlobalExceptionHandler(<a href="https://github.com/amplimindcc/backend/blob/main/src/main/kotlin/de/amplimind/codingchallenge/controller/exceptionhandler/GlobalExceptionHandler.kt">Jump to code</a>)
 
