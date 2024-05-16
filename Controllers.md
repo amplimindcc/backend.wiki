@@ -42,8 +42,50 @@ sequenceDiagram
 
 path:"/v1/account/change-password"
 
-![passchange](https://github.com/amplimindcc/backend/assets/164369282/a2a4219c-5a09-4184-80ce-4125e4eb202b)
-
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant A as AccountController
+    participant US as UserService
+    participant R as RequestPasswordTokenStorage
+    participant J as JWTUtils
+    participant V as ValidationUtils
+    participant UR as UserRepository
+    U->>A: changePassword(changePasswordRequestDTO)
+    activate A
+    A->>US: changePassword(changePasswordRequestDTO)
+    activate US
+    US->>R: isTokenUsed(token<String>)
+    activate R
+    R-->>US: 
+    deactivate R
+    US->>J: getClaimItem(token<String>,JWTUtils.mailkey<String>)
+    activate J 
+    J-->>US: email<String>
+    deactivate J 
+    US->>V:validatePassword(password<String>)
+    activate V 
+    V-->>US: 
+    deactivate V 
+    US->>V:validateEmail(email<String>)
+    activate V 
+    V-->>US: 
+    deactivate V 
+    US->>UR: findByEmail(email<String>)
+    activate UR 
+    UR-->>US: User
+    deactivate UR
+    US->>UR:save(User)
+    activate UR
+    UR-->>US: 
+    deactivate UR
+    US->>R: addToken(token<String>)
+    activate R 
+    R-->>US: 
+    deactivate R 
+    US-->>A: 
+    A-->>U: ok
+```
 
 ### AdminController(<a href="https://github.com/amplimindcc/backend/blob/main/src/main/kotlin/de/amplimind/codingchallenge/controller/AdminController.kt">Jump to code</a>)
 
