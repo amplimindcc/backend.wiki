@@ -8,7 +8,8 @@ path:"/v1/account/request-password-change/{email}"
 
 path:"/v1/account/change-password"
 
-![passchange](https://github.com/amplimindcc/backend/assets/164369282/64c7ff16-2bf5-43ad-babe-8d31e4e123fe)
+![passchange](https://github.com/amplimindcc/backend/assets/164369282/a2a4219c-5a09-4184-80ce-4125e4eb202b)
+
 
 ### AdminController(<a href="https://github.com/amplimindcc/backend/blob/main/src/main/kotlin/de/amplimind/codingchallenge/controller/AdminController.kt">Jump to code</a>)
 
