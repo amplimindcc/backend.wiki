@@ -1,6 +1,5 @@
 The following entries show the function of the controllers used in this project
 
-maybe with mermaid
 
 ### AccountController(<a href="https://github.com/amplimindcc/backend/blob/main/src/main/kotlin/de/amplimind/codingchallenge/controller/AccountController.kt">Jump to code</a>)
 
@@ -100,3 +99,6 @@ sequenceDiagram
 ### GlobalExceptionHandler(<a href="https://github.com/amplimindcc/backend/blob/main/src/main/kotlin/de/amplimind/codingchallenge/controller/exceptionhandler/GlobalExceptionHandler.kt">Jump to code</a>)
 
 todo
+
+***
+Diagrams made with Mermaid
