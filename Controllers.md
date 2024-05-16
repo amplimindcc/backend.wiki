@@ -4,11 +4,11 @@ The following entries show the function of the controllers used in this project
 
 path:"/v1/account/request-password-change/{email}"
 
-![pass change](https://github.com/amplimindcc/backend/assets/164369282/2be98632-4226-4ef9-9fd3-b654972fb599)
+![pass change request](https://github.com/amplimindcc/backend/assets/164369282/7777b9e8-d448-4924-943d-a40936c684fa)
 
 path:"/v1/account/change-password"
 
-![passchange](https://github.com/amplimindcc/backend/assets/164369282/6d95da32-5d98-43df-b6fb-47b7cc0cfe79)
+![passchange](https://github.com/amplimindcc/backend/assets/164369282/64c7ff16-2bf5-43ad-babe-8d31e4e123fe)
 
 ### AdminController(<a href="https://github.com/amplimindcc/backend/blob/main/src/main/kotlin/de/amplimind/codingchallenge/controller/AdminController.kt">Jump to code</a>)
 
