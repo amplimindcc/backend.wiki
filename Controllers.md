@@ -51,6 +51,7 @@ sequenceDiagram
     participant J as JWTUtils
     participant V as ValidationUtils
     participant UR as UserRepository
+    link US: Wiki @ https://github.com/amplimindcc/backend/wiki/Services#userservicejump-to-code
     U->>A: changePassword(changePasswordRequestDTO)
     activate A
     A->>US: changePassword(changePasswordRequestDTO)
