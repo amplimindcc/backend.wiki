@@ -154,6 +154,73 @@ sequenceDiagram
 
 ### SubmissionController(<a href="https://github.com/amplimindcc/backend/blob/main/src/main/kotlin/de/amplimind/codingchallenge/controller/SubmissionController.kt">Jump to code</a>)
 
+path: v1/submit
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant SC as SubmissionController
+    participant S as SubmissionService
+    participant UU as UserUtils
+    participant SR as SubmissionRepository
+    participant GS as GithubService
+    participant GAPI as GithupAPIClient
+    participant EP as EventPublisher
+
+    U->>SC: submit(SubmitSolutionRequestDTO)
+    activate SC
+    SC->>S: submitCode(SubmitSolutionRequestDTO)
+    activate S
+    S->UU: fetchLoggedInUser()
+    activate UU
+    UU-->>S: UserDetails
+    deactivate UU 
+    S->>SR: findUserByEmail(userEmail<String>)
+    activate SR
+    SR-->>S: Submission
+    deactivate SR
+    S->>GS: submitGitRepositoryExists(reponame<String>)
+    activate GS
+    GS->>GAPI: getSubmissionRepository(repoName)
+    activate GAPI
+    GAPI-->>GS: Boolean
+    deactivate GAPI
+    GS-->>S: Boolean
+    deactivate GS
+    S->>GS: createRepo(email<String>)
+    activate GS
+    GS->>GAPI: createSubmissionRepository(organisation<string>, submissionRepository)
+    activate GAPI
+    GAPI-->>GS: CreateRepoResponse
+    deactivate GAPI
+    GS->>S: CreateRepoResponse
+    deactivate GS
+    S->>GS: pushToRepo(submitSolutionRequestDTO, userEmail)
+    activate GS
+    GS-->>S: 
+    deactivate GS
+    S->>GS: triggerLintingWorkFlow(reponame<String>)
+    activate GS
+    GS->>GAPI: triggerWorkflow(repoName, workflowName, workflowDispatch)
+    activate GAPI
+    GAPI-->>GS: 
+    deactivate GAPI
+    GS-->>S: 
+    deactivate GS
+    S->>SR: save(submission)
+    activate SR
+    SR-->>S: 
+    deactivate SR
+    S->>EP:publishEvent(SubmissionStatusChangedEvent(submission))
+    activate EP
+    EP-->>S: 
+    deactivate EP
+    S-->>SC:SubmissionInfoResponseDTO
+    deactivate S
+    SC-->>U: SubmissionInfoResponseDTO
+    deactivate SC
+```
+
 todo
 
 
