@@ -113,27 +113,16 @@ sequenceDiagram
 
     U->>P:getUserProject()
     activate P 
-    critical Get logged in User
     P->>UU:fetchLoggedInUser()
     activate UU 
-    option No authentication
-    UU-->>U: NoAuthenticationException 
-    option has authentication
     UU-->>P:UserDetails
     deactivate UU
-    end
     P->>S:setExpirationIfNotSet(email<String>)
     activate S
-    critical Try to get Submission via email
     S->>SR:findByUserEmail(email)
     activate SR 
-    option fail
-    SR-->>S:null
-    S-->>U:ResourceNotFoundException
-    option success
     SR-->>S:Submission
     deactivate SR
-    end
     opt submission epiration date == null
     S->>SR:save(submission)
     activate SR 
@@ -144,30 +133,18 @@ sequenceDiagram
     deactivate S
     P->>S:getProjectIdOfUser(email<String>)
     activate S 
-    critical Try find submission via email
     S->>SR: findByUserEmail(email<String>)
     activate SR
-    option fail
-    SR-->>S:null
-    S-->>U:ResourceNotFoundException
-    option success
     SR-->>S:Submission
     deactivate SR
-    end
     S-->>P:projectID<Long>
     deactivate S 
     P->>PS: fetchProjectById(projectID<Long>)
     activate PS 
-    critical Look if Project with ID exists
     PS->>PR:findById(ID<Long>)
-    activate PR 
-    option fail
-    PR-->>PS:nothing
-    PS-->>U:ResourceNotFoundException
-    option success
+    activate PR
     PR-->>PS: Project
     deactivate PR
-    end
     PS-->>P:UserProjectResponseDTO
     deactivate PS
     P-->>U:UserProjectResponseDTO
