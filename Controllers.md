@@ -154,7 +154,7 @@ sequenceDiagram
 
 ### SubmissionController(<a href="https://github.com/amplimindcc/backend/blob/main/src/main/kotlin/de/amplimind/codingchallenge/controller/SubmissionController.kt">Jump to code</a>)
 
-path: v1/submit
+path: v1/submission/submit
 
 ```mermaid
 sequenceDiagram
@@ -221,12 +221,53 @@ sequenceDiagram
     deactivate SC
 ```
 
+path: v1/submission/lint/{email}
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant SC as SubmissionController
+    participant S as SubmissionService
+    participant GH as GitHubService
+    participant GAPI as GitHubApiClient
+    participant Z as ZipUtils
+
+    U->>SC:getLinterResults(email<String>)
+    activate SC
+    SC->>S: getLinterResponse(email<String>)
+    activate S
+    S->>GH: getLintingResult(email<String>)
+    activate GH
+    GH->>GAPI: getArtifacts(reponame<String>)
+    activate GAPI
+    GAPI-->>GH: ArtifactsResponse
+    deactivate GAPI
+    GH->>GAPI: downloadArtifact(reponame<string>, id<Int>)
+    activate GAPI
+    GAPI-->>GH: Artifact
+    deactivate GAPI
+    GH->>Z: openZipFile(byteStream)
+    activate Z
+    Z-->>GH: ZipInputStream
+    deactivate Z
+    GH->>Z: readLintResult(ZipInputStream)
+    activate Z 
+    Z-->>GH: String
+    deactivate Z
+    GH-->>S: LintResultResponseDTO
+    deactivate GH
+    S-->>SC: LintResultResponseDTO
+    deactivate S 
+    SC-->>U: LintResultResponseDTO
+    deactivate SC
+```
+
 todo
 
 
 ### UserController(<a href="https://github.com/amplimindcc/backend/blob/main/src/main/kotlin/de/amplimind/codingchallenge/controller/UserController.kt">Jump to code</a>)
 
-path:v1/user
+path:v1/user/check-admin
 
 ```mermaid
 sequenceDiagram
