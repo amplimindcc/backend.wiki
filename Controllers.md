@@ -167,7 +167,31 @@ sequenceDiagram
 
 path: "v1/auth/check-login"
 
-todo
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant AuC as AuthController
+    participant SCH as SecurityContextHolder
+
+
+    U->>AuC: checkLogin()
+    activate AuC
+    loop Twice
+        AuC->>SCH: SecurityContextHolder.getContext()
+        activate SCH
+        SCH-->>AuC: Context
+    end
+    opt isAuthenticated
+        AuC->>SCH: SecurityContextHolder.getContext()
+        activate SCH
+        SCH-->>AuC: Context
+        deactivate SCH
+        AuC-->>U: UserEmailResponseResponseDTO
+    end
+    
+    AuC-->>U: HttpStatus.UNAUTHORIZED
+    deactivate AuC
+```
 
 path. "v1/auth/check-token/{token}"
 
