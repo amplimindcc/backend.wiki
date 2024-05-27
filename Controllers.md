@@ -3,7 +3,7 @@ The following entries show the function of the controllers used in this project
 
 ### AccountController(<a href="https://github.com/amplimindcc/backend/blob/main/src/main/kotlin/de/amplimind/codingchallenge/controller/AccountController.kt">Jump to code</a>)
 
-path:"/v1/account/request-password-change/{email}"
+path: "/v1/account/request-password-change/{email}"
 
 ```mermaid
 sequenceDiagram
@@ -40,7 +40,7 @@ sequenceDiagram
     deactivate AccountController
 ```
 
-path:"/v1/account/change-password"
+path: "/v1/account/change-password"
 
 ```mermaid
 sequenceDiagram
@@ -99,7 +99,7 @@ todo
 
 ### ProjectController(<a href="https://github.com/amplimindcc/backend/blob/main/src/main/kotlin/de/amplimind/codingchallenge/controller/ProjectController.kt">Jump to code</a>)
 
-path:v1/project/fetch
+path: "v1/project/fetch"
 
 ```mermaid
 sequenceDiagram
@@ -154,7 +154,7 @@ sequenceDiagram
 
 ### SubmissionController(<a href="https://github.com/amplimindcc/backend/blob/main/src/main/kotlin/de/amplimind/codingchallenge/controller/SubmissionController.kt">Jump to code</a>)
 
-path: v1/submission/submit
+path: "v1/submission/submit"
 
 ```mermaid
 sequenceDiagram
@@ -221,7 +221,7 @@ sequenceDiagram
     deactivate SC
 ```
 
-path: v1/submission/lint/{email}
+path: "v1/submission/lint/{email}"
 
 ```mermaid
 sequenceDiagram
@@ -262,12 +262,39 @@ sequenceDiagram
     deactivate SC
 ```
 
-todo
+path: "v1/submission/active"
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant SC as SubmissionController
+    participant S as SubmissionService
+    participant UU as UserUtils
+    participant SR as SubmissionRepository
+
+    U->>SC: fetchSubmissionActiveInfo()
+    activate SC
+    SC->>S: fetchSubmissionActiveInfo()
+    activate S
+    S->>UU: fetchLoggedInUser()
+    activate UU
+    UU-->>S: UserDetails
+    deactivate UU
+    S->>SR: findByUserEmail(email<String>)
+    activate SR
+    SR-->>S: Submission
+    deactivate SR
+    S-->>SC: SubmissionActiveInfoDTO
+    deactivate S
+    SC-->>U: SubmissionActiveInfoDTO
+    deactivate SC
+    
+```
 
 
 ### UserController(<a href="https://github.com/amplimindcc/backend/blob/main/src/main/kotlin/de/amplimind/codingchallenge/controller/UserController.kt">Jump to code</a>)
 
-path:v1/user/check-admin
+path: "v1/user/check-admin"
 
 ```mermaid
 sequenceDiagram
