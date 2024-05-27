@@ -95,6 +95,82 @@ todo
 
 ### AuthController(<a href="https://github.com/amplimindcc/backend/blob/main/src/main/kotlin/de/amplimind/codingchallenge/controller/AuthController.kt">Jump to code</a>)
 
+path: "v1/auth/login"
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant AuC as AuthController
+    participant AuP as AuthenticationProvider
+    participant RA as RateLimitAspect
+
+    U->>AuC: login(LoginRequestDTO)
+    activate AuC
+    AuC->>AuP: authenticate()
+    activate AuP
+    AuP-->>AuC: Authentication
+    deactivate AuP
+    AuC->>RA: resetCount()
+    activate RA
+    RA-->>AuC: 
+    deactivate RA
+    AuC-->>U: 
+    deactivate AuC
+```
+
+path: "v1/auth/register"
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant AuC as AuthController
+    participant US as UserService
+    participant J as JWTUtils
+    participant UR as UserRepository
+    participant IES as InviteTokenExpirationService
+    participant IER as InviteTokenExpirationRepository
+    participant AP as AuthenticationProvider
+
+    U->>AuC: invite(RegisterRequestDTO, HttpSession)
+    activate AuC
+    AuC->>US: handleRegister(RegisterRequestDTO, HttpSession)
+    activate US 
+    US->>J: getClaimItem(token<String>, MAIL_KEY<String>)
+    activate J 
+    J-->> US: String
+    deactivate J
+    US->>J: getClaimItem(token<String>, ADMIN_KEY<String>)
+    activate J 
+    J-->> US: Boolean
+    deactivate J
+    US->>UR: findByEmail(email<String>)
+    activate UR
+    UR-->>US: User
+    deactivate UR
+    US->>IES: deleteEntryForUser(email<String>)
+    activate IES
+    IES->>IER: deleteByEmail(email<String>)
+    activate IER
+    IER-->>IES: 
+    deactivate IER
+    IES-->>US: 
+    deactivate IES
+    US->>AP: authenticate(UsernamePasswordAuthenticationToken)
+    activate AP
+    AP-->>US:Authentication
+    deactivate AP
+    US-->>AuC: 
+    deactivate US
+    AuC-->>U: 
+    deactivate AuC
+```
+
+path: "v1/auth/check-login"
+
+todo
+
+path. "v1/auth/check-token/{token}"
+
 todo
 
 ### ProjectController(<a href="https://github.com/amplimindcc/backend/blob/main/src/main/kotlin/de/amplimind/codingchallenge/controller/ProjectController.kt">Jump to code</a>)
