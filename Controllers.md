@@ -195,8 +195,21 @@ sequenceDiagram
 
 path. "v1/auth/check-token/{token}"
 
-todo
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant AuC as AuthController
+    participant J as JWTUtils
 
+    U->>AuC: checkTokenValidity(token<String>)
+    activate AuC
+    AuC->>J: validateToken(token<String>)
+    activate J
+    J-->>AuC: 
+    deactivate J
+    AuC-->>U: String
+    deactivate AuC
+```
 ### ProjectController(<a href="https://github.com/amplimindcc/backend/blob/main/src/main/kotlin/de/amplimind/codingchallenge/controller/ProjectController.kt">Jump to code</a>)
 
 path: "v1/project/fetch"
