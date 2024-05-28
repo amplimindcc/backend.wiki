@@ -90,8 +90,69 @@ sequenceDiagram
 
 ### AdminController(<a href="https://github.com/amplimindcc/backend/blob/main/src/main/kotlin/de/amplimind/codingchallenge/controller/AdminController.kt">Jump to code</a>)
 
+path: "v1/admin/project/add"
+
 todo
 
+path: "v1/admin/project/fetch/all"
+
+todo
+
+path: "v1/admin/fetch/users/all"
+
+todo
+
+path: "v1/admin/fetch/user/{email}"
+
+todo
+
+path: "v1/admin/user/{email}"
+
+todo
+
+path: "v1/admin/invite"
+
+todo
+
+path: "v1/admin/change/submissionstate/reviewed/{email}"
+
+todo
+
+path: "v1/admin/change/project/active"
+
+todo
+
+path: "v1/admin/change/project/title"
+
+todo
+
+path: "v1/admin/fetch/project/{email}"
+
+todo
+
+path: "v1/admin/download/project/{email}"
+
+todo
+
+path: "v1/admin/project/{projectId}"
+
+todo
+
+path: "v1/admin/resend/invite"
+
+todo
+
+path: "v1/admin/invite/expiration/{email}"
+
+todo
+
+path: "v1/admin/submission/all"
+
+todo
+
+path: "v1/admin/submission/status/subscribe"
+
+todo
 
 ### AuthController(<a href="https://github.com/amplimindcc/backend/blob/main/src/main/kotlin/de/amplimind/codingchallenge/controller/AuthController.kt">Jump to code</a>)
 
