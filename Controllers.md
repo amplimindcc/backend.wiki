@@ -98,89 +98,228 @@ sequenceDiagram
 
 
 <details><summary>
-path: "v1/admin/project/add"
+path: "/v1/admin/project/add"
 </summary>
 
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant AC as AdminController
+    participant PS as ProjectService
+    participant PR as ProjectRepository
 
-todo
-</details>
-<details><summary>
-path: "v1/admin/project/fetch/all"
-</summary>
-todo
-</details>
-<details><summary>
-path: "v1/admin/fetch/users/all"
-</summary>
-todo
-</details>
-<details><summary>
-path: "v1/admin/fetch/user/{email}"
-</summary>
-todo
-</details>
-<details><summary>
-path: "v1/admin/user/{email}"
-</summary>
-todo
-</details>
-<details><summary>
-path: "v1/admin/invite"
-</summary>
-todo
-</details>
-<details><summary>
-path: "v1/admin/change/submissionstate/reviewed/{email}"
-</summary>
-todo
-</details>
-<details><summary>
-path: "v1/admin/change/project/active"
-</summary>
-todo
-</details>
-<details><summary>
-path: "v1/admin/change/project/title"
-</summary>
-todo
-</details>
-<details><summary>
-path: "v1/admin/fetch/project/{email}"
-</summary>
-todo
-</details>
-<details><summary>
-path: "v1/admin/download/project/{email}"
-</summary>
-todo
-</details>
-<details><summary>
-path: "v1/admin/project/{projectId}"
-</summary>
-todo
-</details>
-<details><summary>
-path: "v1/admin/resend/invite"
-</summary>
-todo
-</details>
-<details><summary>
-path: "v1/admin/invite/expiration/{email}"
-</summary>
-todo
+    U->>AC: addProject(CreateProjectRequestDTO)
+    activate AC
+    AC->>PS: addProject(CreateProjectRequestDTO)
+    activate PS
+    PS->>PR: save(Project)
+    activate PR
+    PR-->>PS: 
+    deactivate PR
+    PS-->>AC: 
+    deactivate PS
+    AC-->>U: 
+    deactivate AC
+```
 </details>
 
-path: "v1/admin/submission/all"
+<details><summary>
+path: "/v1/admin/project/fetch/all"
+</summary>
 
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant AC as AdminController
+    participant PS as ProjectService
+    participant PR as ProjectRepository
+
+    U->>AC: fetchAllProjects()
+    activate AC
+    AC->>PS: fetchAllProjects()
+    activate PS
+    PS->>PR: findAll()
+    activate PR
+    PR-->>PS: List<Project>
+    deactivate PR
+    PS-->>AC: List<Project>
+    deactivate PS
+    AC-->>U: List<Project>
+    deactivate AC
+```
+</details>
+
+<details><summary>
+path: "/v1/admin/fetch/users/all"
+</summary>
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant AC as AdminController
+    participant US as UserService
+    participant UR as UserRepository
+
+    U->>AC: fetchAllUsers()
+    activate AC
+    AC->>US: fetchAllUserInfos()
+    activate US
+    US->>UR: findAll()
+    activate UR
+    UR-->>US: List<User>
+    deactivate UR
+    US-->>AC: List<FullUserInfoResponseDTO>
+    deactivate US
+    AC-->>U: List<FullUserInfoResponseDTO>
+```
+</details>
+<details><summary>
+path: "/v1/admin/fetch/user/{email}"
+</summary>
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant AC as AdminController
+    participant VU as ValidationUtils
+    participant US as UserService
+    participant UR as UserRepository
+
+    U->>AC: fetchUserInfosForEmail(email<String>)
+    activate AC
+    AC->>VU: validateEmail(email)
+    activate VU
+    VU-->>AC: 
+    deactivate VU  
+    AC->>US: fetchUserInfosForEmail(email<String>)
+    activate US
+    US->>UR: findByEmail(email<Sting>)
+    activate UR
+    UR-->>US: User
+    deactivate UR
+    US-->>AC: UserInfoResponseDTO
+    deactivate US
+    AC-->>U: UserInfoResponseDTO
+    deactivate AC
+```
+</details>
+<details><summary>
+path: "/v1/admin/user/{email}"
+</summary>
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant AC as AdminController
+    participant VU as ValidationUtils
+    participant US as UserService
+    participant SR as SubmissionRepository
+    participant UR as UserRepository
+    participant ITES as InviteTokenExpirationService
+    participant ITER as InviteTokenExpirationRepository
+
+    U->>AC: deleteUserByEmail(email<String>)
+    activate AC
+    AC->>VU: validateEmail(email<String>)
+    activate VU
+    VU-->>AC: 
+    deactivate VU
+    AC->>US: deleteUserByEmail(email<String>)
+    activate US
+    US->>SR: findByUserEmail(email<String>)
+    activate SR
+    SR-->>US: Submission
+    deactivate SR
+    opt Submission != null
+    US->>SR: delete(Submission)
+    activate SR
+    SR-->>US: 
+    deactivate SR
+    end
+    US->>UR: findByEmail(email<String>)
+    activate UR
+    UR-->>US: User
+    deactivate UR
+    US->>UR: delete(User)
+    activate UR
+    UR-->>US: 
+    deactivate UR
+    US->>ITES: deleteEntryForUser(email<String>)
+    activate ITES
+    ITES->>ITER: deleteByEmail(email<String>)
+    activate ITER
+    ITER-->>ITES: 
+    deactivate ITER
+    ITES-->>US: 
+    deactivate ITES
+    US-->>AC: DeletedUserInfoResponseDTO
+    deactivate US
+    AC-->>U: DeletedUserInfoResponseDTO
+    deactivate AC
+```
+</details>
+<details><summary>
+path: "/v1/admin/invite"
+</summary>
 todo
-
-path: "v1/admin/submission/status/subscribe"
-
+</details>
+<details><summary>
+path: "/v1/admin/change/submissionstate/reviewed/{email}"
+</summary>
 todo
+</details>
+<details><summary>
+path: "/v1/admin/change/project/active"
+</summary>
+todo
+</details>
+<details><summary>
+path: "/v1/admin/change/project/title"
+</summary>
+todo
+</details>
+<details><summary>
+path: "/v1/admin/fetch/project/{email}"
+</summary>
+todo
+</details>
+<details><summary>
+path: "/v1/admin/download/project/{email}"
+</summary>
+todo
+</details>
+<details><summary>
+path: "/v1/admin/project/{projectId}"
+</summary>
+todo
+</details>
+<details><summary>
+path: "/v1/admin/resend/invite"
+</summary>
+todo
+</details>
+<details><summary>
+path: "/v1/admin/invite/expiration/{email}"
+</summary>
+todo
+</details>
+<details><summary>
+path: "/v1/admin/submission/all"
+</summary>
+todo
+</details>
+<details><summary>
+path: "/v1/admin/submission/status/subscribe"
+</summary>
+todo
+</details>
 
 ### AuthController(<a href="https://github.com/amplimindcc/backend/blob/main/src/main/kotlin/de/amplimind/codingchallenge/controller/AuthController.kt">Jump to code</a>)
 
-path: "v1/auth/login"
+<details><summary>
+path: "/v1/auth/login"
+</summary>
+
 
 ```mermaid
 sequenceDiagram
@@ -202,8 +341,12 @@ sequenceDiagram
     AuC-->>U: 
     deactivate AuC
 ```
+</details>
 
-path: "v1/auth/register"
+<details><summary>
+path: "/v1/auth/register"
+</summary>
+
 
 ```mermaid
 sequenceDiagram
@@ -249,8 +392,12 @@ sequenceDiagram
     AuC-->>U: 
     deactivate AuC
 ```
+</details>
 
-path: "v1/auth/check-login"
+<details><summary>
+path: "/v1/auth/check-login"
+</summary>
+
 
 ```mermaid
 sequenceDiagram
@@ -277,8 +424,12 @@ sequenceDiagram
     AuC-->>U: HttpStatus.UNAUTHORIZED
     deactivate AuC
 ```
+</details>
 
-path. "v1/auth/check-token/{token}"
+<details><summary>
+path. "/v1/auth/check-token/{token}"
+</summary>
+
 
 ```mermaid
 sequenceDiagram
@@ -295,9 +446,14 @@ sequenceDiagram
     AuC-->>U: String
     deactivate AuC
 ```
+</details>
+
 ### ProjectController(<a href="https://github.com/amplimindcc/backend/blob/main/src/main/kotlin/de/amplimind/codingchallenge/controller/ProjectController.kt">Jump to code</a>)
 
-path: "v1/project/fetch"
+<details><summary>
+path: "/v1/project/fetch"
+</summary>
+
 
 ```mermaid
 sequenceDiagram
@@ -349,10 +505,14 @@ sequenceDiagram
     deactivate P 
 
 ```
+</details>
 
 ### SubmissionController(<a href="https://github.com/amplimindcc/backend/blob/main/src/main/kotlin/de/amplimind/codingchallenge/controller/SubmissionController.kt">Jump to code</a>)
 
-path: "v1/submission/submit"
+<details><summary>
+path: "/v1/submission/submit"
+</summary>
+
 
 ```mermaid
 sequenceDiagram
@@ -418,8 +578,12 @@ sequenceDiagram
     SC-->>U: SubmissionInfoResponseDTO
     deactivate SC
 ```
+</details>
 
-path: "v1/submission/lint/{email}"
+<details><summary>
+path: "/v1/submission/lint/{email}"
+</summary>
+
 
 ```mermaid
 sequenceDiagram
@@ -459,8 +623,12 @@ sequenceDiagram
     SC-->>U: LintResultResponseDTO
     deactivate SC
 ```
+</details>
 
-path: "v1/submission/active"
+<details><summary>
+path: "/v1/submission/active"
+</summary>
+
 
 ```mermaid
 sequenceDiagram
@@ -488,11 +656,14 @@ sequenceDiagram
     deactivate SC
     
 ```
-
+</details>
 
 ### UserController(<a href="https://github.com/amplimindcc/backend/blob/main/src/main/kotlin/de/amplimind/codingchallenge/controller/UserController.kt">Jump to code</a>)
 
-path: "v1/user/check-admin"
+<details><summary>
+path: "/v1/user/check-admin"
+</summary>
+
 
 ```mermaid
 sequenceDiagram
@@ -522,7 +693,8 @@ sequenceDiagram
     UserController-->>User:IsAdminResponseDTO
     deactivate UserController
 ```
- 
+</details>
+
 ### GlobalExceptionHandler(<a href="https://github.com/amplimindcc/backend/blob/main/src/main/kotlin/de/amplimind/codingchallenge/controller/exceptionhandler/GlobalExceptionHandler.kt">Jump to code</a>)
 
 todo
