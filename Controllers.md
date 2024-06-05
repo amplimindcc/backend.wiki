@@ -2,8 +2,10 @@ The following entries show the function of the controllers used in this project
 
 
 ### AccountController(<a href="https://github.com/amplimindcc/backend/blob/main/src/main/kotlin/de/amplimind/codingchallenge/controller/AccountController.kt">Jump to code</a>)
-
+<details><summary>
 path: "/v1/account/request-password-change/{email}"
+</summary>
+
 
 ```mermaid
 sequenceDiagram
@@ -39,8 +41,11 @@ sequenceDiagram
     AccountController-->>User: ok
     deactivate AccountController
 ```
-
+</details>
+<details><summary>
 path: "/v1/account/change-password"
+</summary>
+
 
 ```mermaid
 sequenceDiagram
@@ -87,64 +92,83 @@ sequenceDiagram
     US-->>A: 
     A-->>U: ok
 ```
+</details>
 
 ### AdminController(<a href="https://github.com/amplimindcc/backend/blob/main/src/main/kotlin/de/amplimind/codingchallenge/controller/AdminController.kt">Jump to code</a>)
 
+
+<details><summary>
 path: "v1/admin/project/add"
+</summary>
+
 
 todo
-
+</details>
+<details><summary>
 path: "v1/admin/project/fetch/all"
-
+</summary>
 todo
-
+</details>
+<details><summary>
 path: "v1/admin/fetch/users/all"
-
+</summary>
 todo
-
+</details>
+<details><summary>
 path: "v1/admin/fetch/user/{email}"
-
+</summary>
 todo
-
+</details>
+<details><summary>
 path: "v1/admin/user/{email}"
-
+</summary>
 todo
-
+</details>
+<details><summary>
 path: "v1/admin/invite"
-
+</summary>
 todo
-
+</details>
+<details><summary>
 path: "v1/admin/change/submissionstate/reviewed/{email}"
-
+</summary>
 todo
-
+</details>
+<details><summary>
 path: "v1/admin/change/project/active"
-
+</summary>
 todo
-
+</details>
+<details><summary>
 path: "v1/admin/change/project/title"
-
+</summary>
 todo
-
+</details>
+<details><summary>
 path: "v1/admin/fetch/project/{email}"
-
+</summary>
 todo
-
+</details>
+<details><summary>
 path: "v1/admin/download/project/{email}"
-
+</summary>
 todo
-
+</details>
+<details><summary>
 path: "v1/admin/project/{projectId}"
-
+</summary>
 todo
-
+</details>
+<details><summary>
 path: "v1/admin/resend/invite"
-
+</summary>
 todo
-
+</details>
+<details><summary>
 path: "v1/admin/invite/expiration/{email}"
-
+</summary>
 todo
+</details>
 
 path: "v1/admin/submission/all"
 
