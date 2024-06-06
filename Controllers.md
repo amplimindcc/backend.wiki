@@ -295,7 +295,7 @@ sequenceDiagram
     activate US
     US-->>US: Text<String>
     deactivate US
-    US->>ITES: updateExpirationToken(email<String>, expiration<Date>)
+    US->>ITES: updateExpirationToken(email<String>, expiration<Long>)
     activate ITES
     ITES->>ITER: findByEmail(email<String>)
     activate ITER
@@ -318,6 +318,18 @@ sequenceDiagram
     ES-->>US: 
     deactivate ES
     US-->>US: 
+    deactivate US
+    US->>US: fetchExpirationDate(email<String>)
+    activate US
+    US->>ITES:fetchExpirationDateForUser(email<String)
+    activate ITES
+    ITES->>ITER: findByEmail(email<String>)
+    activate ITER
+    ITER-->>ITES: InviteTokenExpiration
+    deactivate ITER
+    ITES-->>US: expirationDate<String>
+    deactivate ITES
+    US-->>US: expirationDate<String>
     deactivate US
     US-->>AC: FullUserInfoResponseDTO
     deactivate US
@@ -392,45 +404,281 @@ sequenceDiagram
     AC-->>U: Project
 ```
 </details>
+
 <details><summary>
 path: "/v1/admin/change/project/title"
 </summary>
-todo
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant AC as AdminController
+    participant PS as ProjectService
+    participant PR as ProjectRepository
+
+    U->>AC: changeProjectTitle(changeProjectTitleRequestDTO)
+    activate AC
+    AC->>PS: changeProjectTitle(changeProjectTitleRequestDTO)
+    activate PS
+    PS->>PR: findById(projectID<Long>)
+    activate PR
+    PR-->>PS: Project
+    deactivate PR
+    PS->>PR: save(Project)
+    activate PR
+    PR-->>PS: Project
+    deactivate PR
+    PS-->>AC: Project
+    deactivate PS
+    AC-->>U: Project
+```
 </details>
 <details><summary>
 path: "/v1/admin/fetch/project/{email}"
 </summary>
-todo
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant AC as AdminController
+    participant VU as ValidationUtils
+    participant S as SubmissionService
+    participant SR as SubmissionRepository
+    participant PS as ProjectService
+    participant PR as ProjectRepository
+
+
+    U->>AC: getUserProject(email<String>)
+    activate AC
+    AC->>VU: validateEmail(email<String>)
+    activate VU
+    VU-->>AC: 
+    deactivate VU
+    AC->>S: getProjectIdOfUser(email<String>)
+    activate S
+    S->>SR: findByUserEmail(email<String>)
+    activate SR
+    SR-->>S: Submission
+    deactivate SR
+    S-->>AC: projectID<Long>
+    deactivate S
+    AC->>PS: fetchProjectById(projectId<Long>)
+    activate PS
+    PS->>PR: findById(id<Long>)
+    activate PR
+    PR-->>PS: Project
+    deactivate PR
+    PS-->>AC: UserProjectResponseDTO
+    deactivate PS
+    AC-->>U: UserProjectResponseDTO
+    deactivate AC
+```
 </details>
+
 <details><summary>
-path: "/v1/admin/download/project/{email}"
+path: "/v1/admin/fetch/repo/url/{email}"
 </summary>
-todo
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant AC as AdminController
+
+    U->>AC: getUserLink(email<String>)
+    activate AC
+    AC-->>U: link<String>
+    deactivate AC
+```
 </details>
+
 <details><summary>
 path: "/v1/admin/project/{projectId}"
 </summary>
-todo
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant AC as AdminController
+    participant PS as ProjectService
+    participant PR as ProjectRepository
+    participant SR as SubmissionRepository
+
+    U->>AC: deleteProject(projectId<Long>)
+    activate AC
+    AC->>PS: deleteProject(projectId<Long>)
+    activate PS
+    PS->>PR: findById(id<Long>)
+    activate PR
+    PR-->>PS: 
+    deactivate PR
+    PS->>SR: findByProjectId(id<Long>)
+    activate SR
+    SR-->>PS: List<Submission>
+    deactivate SR
+    PS->>PR: deleteById(id<Long>)
+    activate PR
+    PR-->>PS: 
+    deactivate PR
+    PS-->>AC: 
+    deactivate PS
+    AC-->>U: 
+    deactivate AC
+```
 </details>
+
 <details><summary>
 path: "/v1/admin/resend/invite"
 </summary>
-todo
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant AC as AdminController
+    participant VU as ValidationUtils
+    participant US as UserService
+    participant UR as UserRepository
+    participant JWTU as JWTUtils
+    participant ITES as InviteTokenExpirationService
+    participant ITER as InviteTokenExpirationRepository
+    participant ES as EmailService
+
+    U->>AC: resendInvite(InviteRequestDTO)
+    activate AC
+    AC->>VU: validateEmail(email<String>)
+    activate VU
+    VU-->>AC: 
+    deactivate VU
+    AC->>US: handleResendInvite(InviteRequestDTO)
+    activate US
+    US->>UR: findByEmail(email<String>)
+    activate UR
+    UR-->>US: User
+    deactivate UR
+    US->>US: sendInviteText(InviteRequestDTO,expirationTime<Long>)
+    activate US
+    US->>JWTU: createTokens(Map<String,Any>, expiration<Date>)
+    activate JWTU
+    JWTU-->>US: Token<String>
+    deactivate JWTU
+    US->>US: fetchInviteSubject(isAdmin<boolean>)
+    activate US
+    US-->>US: subject<String>
+    deactivate US
+    US->>US: fetchInviteText(token, isAdmin<Boolean>, expirationTime<Long>)
+    activate US
+    US-->>US: Text<String>
+    deactivate US
+    US->>ITES: updateExpirationToken(email<String>, expiration<Long>)
+    activate ITES
+    ITES->>ITER: findByEmail(email<String>)
+    activate ITER
+    ITER-->>ITES: InviteTokenExpiration?
+    deactivate ITER
+    opt If email doesn't have associated token expiration
+    ITES->>ITER: save(InviteTokenExpiration)
+    activate ITER
+    ITER-->>ITES: 
+    deactivate ITER
+    end
+    ITES->>ITER: save(InviteTokenExpiration)
+    activate ITER
+    ITER-->>ITES: 
+    deactivate ITER
+    ITES-->>US: 
+    deactivate ITES
+    US->>ES: sendEmail(email<String>,subject<String>,text<String>)
+    activate ES
+    ES-->>US: 
+    deactivate ES
+    US-->>US: 
+    deactivate US
+    US->>US: fetchExpirationDate(email<String>)
+    activate US
+    US->>ITES:fetchExpirationDateForUser(email<String)
+    activate ITES
+    ITES->>ITER: findByEmail(email<String>)
+    activate ITER
+    ITER-->>ITES: InviteTokenExpiration
+    deactivate ITER
+    ITES-->>US: expirationDate<String>
+    deactivate ITES
+    US-->>US: expirationDate<String>
+    deactivate US
+    US-->>AC: FullUserInfoResponseDTO
+    deactivate US
+    AC-->>U: FullUserInfoResponseDTOP
+    deactivate AC
+```
 </details>
+
 <details><summary>
 path: "/v1/admin/invite/expiration/{email}"
 </summary>
-todo
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant AC as AdminController
+    participant ITES as InviteTokenExpirationService
+    participant ITER as InviteTokenExpirationRepository
+
+    U->>AC: fetchExpirationForInvite(email<String>)
+    activate AC
+    AC->>ITES: fetchExpirationDateForUser(email<String>)
+    activate ITES
+    ITES->>ITER: findByEmail(email<String>)
+    activate ITER
+    ITER-->>ITES: InviteTokenExpiration
+    deactivate ITER
+    ITES-->>AC: expirationDate<String>
+    deactivate ITES
+    AC-->>U: expirationDate<String>
+    deactivate AC
+```
 </details>
 <details><summary>
 path: "/v1/admin/submission/all"
 </summary>
-todo
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant AC as AdminController
+    participant S as SubmissionService
+    participant SR as SubmissionRepository
+
+    U->>AC: fetchAllSubmissions()
+    activate AC
+    AC->>S: fetchAllSubmissions()
+    activate S 
+    S->>SR: findAll()
+    activate SR
+    SR-->>S: List<Submission
+    deactivate SR
+    S-->>AC: List<SubmissionInfoResponseDTO>
+    deactivate S
+    AC-->U: List<SubmissionInfoResponseDTO>
+```
 </details>
 <details><summary>
 path: "/v1/admin/submission/status/subscribe"
 </summary>
-todo
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant AC as AdminController
+    participant SCL as SubmissionStatusChangedListener
+
+    U->>AC: subscribeToSubmissionStatus()
+    activate AC
+    AC->>SCL: addEmitter(emitter<SseEmitter>)
+    activate SCL
+    SCL-->AC: emitter<SseEmitter>
+    deactivate SCL
+    AC-->>U: emitter<SseEmitter>
+    deactivate AC
+```
 </details>
 
 ### AuthController(<a href="https://github.com/amplimindcc/backend/blob/main/src/main/kotlin/de/amplimind/codingchallenge/controller/AuthController.kt">Jump to code</a>)
