@@ -42,6 +42,8 @@ Sidebar
   <li><a href="https://github.com/amplimindcc/backend/wiki/Services#submissionservicejump-to-code">User Service</a></li>
 </ul></details>
 
+Smaller Classes
+
 [Storages](https://github.com/amplimindcc/backend/wiki/Storages)
 
 [Utilities](https://github.com/amplimindcc/backend/wiki/Utils)
