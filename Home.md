@@ -4,9 +4,4 @@ Welcome to the backend wiki!
 
 Navigate the wiki via the sidebar
 
-Requirements:
-JDK 21, Docker
-
-Setup project: 
-
-Clone the Repository on your local device, then run CodingChallangeApplication#main
+Requirements & Setup: Check the [Readme](https://github.com/amplimindcc/backend/blob/main/README.md)
