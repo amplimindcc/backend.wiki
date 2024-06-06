@@ -11,11 +11,6 @@ Sidebar
    <li> <a href="https://github.com/amplimindcc/backend/wiki/Controllers#usercontrollerjump-to-code">UserController</a></li>
    <li> <a href="https://github.com/amplimindcc/backend/wiki/Controllers#globalexceptionhandlerjump-to-code">GlobalExceptionHandler</a></li>
 </ul></details>
-<details>
-<summary><a href="https://github.com/amplimindcc/backend/wiki/Data-Objects">Data Objects</a></summary><ul>
-   <li><a href="https://github.com/amplimindcc/backend/wiki/Data-Objects#requests">Requests</a></li>
-   <li><a href="https://github.com/amplimindcc/backend/wiki/Data-Objects#responses">Responses</a></li>
-</ul></details>
 
 [Exceptions](https://github.com/amplimindcc/backend/wiki/Exceptions)
 
