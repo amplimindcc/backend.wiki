@@ -261,17 +261,136 @@ sequenceDiagram
 <details><summary>
 path: "/v1/admin/invite"
 </summary>
-todo
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant AC as AdminController
+    participant VU as ValidationUtils
+    participant US as UserService
+    participant JWTU as JWTUtils
+    participant ITES as InviteTokenExpirationService
+    participant ITER as InviteTokenExpirationRepository
+    participant ES as EmailService
+
+    U->>AC: createInvite(InviteRequestDTO)
+    activate AC
+    AC->>VU: validateEmail(email<String>)
+    activate VU
+    VU-->>AC: 
+    deactivate VU
+    AC->>US: handleInvite(InviteRequestDTO)
+    activate US
+    US->>US: sendInviteText(InviteRequestDTO,expirationTime<Long>)
+    activate US
+    US->>JWTU: createTokens(Map<String,Any>, expiration<Date>)
+    activate JWTU
+    JWTU-->>US: Token<String>
+    deactivate JWTU
+    US->>US: fetchInviteSubject(isAdmin<boolean>)
+    activate US
+    US-->>US: subject<String>
+    deactivate US
+    US->>US: fetchInviteText(token, isAdmin<Boolean>, expirationTime<Long>)
+    activate US
+    US-->>US: Text<String>
+    deactivate US
+    US->>ITES: updateExpirationToken(email<String>, expiration<Date>)
+    activate ITES
+    ITES->>ITER: findByEmail(email<String>)
+    activate ITER
+    ITER-->>ITES: InviteTokenExpiration?
+    deactivate ITER
+    opt If email doesn't have associated token expiration
+    ITES->>ITER: save(InviteTokenExpiration)
+    activate ITER
+    ITER-->>ITES: 
+    deactivate ITER
+    end
+    ITES->>ITER: save(InviteTokenExpiration)
+    activate ITER
+    ITER-->>ITES: 
+    deactivate ITER
+    ITES-->>US: 
+    deactivate ITES
+    US->>ES: sendEmail(email<String>,subject<String>,text<String>)
+    activate ES
+    ES-->>US: 
+    deactivate ES
+    US-->>US: 
+    deactivate US
+    US-->>AC: FullUserInfoResponseDTO
+    deactivate US
+    AC-->>U: FullUserInfoResponseDTO
+```
+
 </details>
 <details><summary>
 path: "/v1/admin/change/submissionstate/reviewed/{email}"
 </summary>
-todo
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant AC as AdminController
+    participant VU as ValidationUtils
+    participant S as SubmissionService
+    participant SR as SubmissionRepository
+    participant EP as EventPublisher
+
+    U->>AC: changeSubmissionStateReviewed(email<String>)
+    activate AC
+    AC->>VU: validateEmail(email<String>)
+    activate VU
+    VU-->>AC: 
+    deactivate VU
+    AC->>S: changeSubmissionStateReviewed(email<String>)
+    activate S 
+    S->>SR: findByUserEmail(email<String>)
+    activate SR
+    SR-->>S: Submission
+    deactivate SR 
+    S->>SR: save(Submission)
+    activate SR
+    SR-->>S: 
+    deactivate SR
+    S->>EP: publishEvent(SubmissionStatusChangedEvent)
+    activate EP
+    EP-->>S: 
+    deactivate EP
+    S-->>AC: SubmissionInfoResponseDTO
+    deactivate S
+    AC-->U: SubmissionInfoResponseDTO
+    deactivate AC
+```
 </details>
 <details><summary>
 path: "/v1/admin/change/project/active"
 </summary>
-todo
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant AC as AdminController
+    participant PS as ProjectService
+    participant PR as ProjectRepository
+
+    U->>AC: changeProjectActive(ChangeProjectActiveStatusRequestDTO)
+    activate AC
+    AC->>PS: changeProjectActive(changeProjectActiveStatusRequestDTO)
+    activate PS
+    PS->>PR: findById(projectID<Long>)
+    activate PR
+    PR-->>PS: Project
+    deactivate PR
+    PS->>PR: save(Project)
+    activate PR
+    PR-->>PS: Project
+    deactivate PR
+    PS-->>AC: Project
+    deactivate PS
+    AC-->>U: Project
+```
 </details>
 <details><summary>
 path: "/v1/admin/change/project/title"
