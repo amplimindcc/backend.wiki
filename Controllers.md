@@ -483,9 +483,14 @@ path: "/v1/admin/fetch/repo/url/{email}"
 sequenceDiagram
     actor U as User
     participant AC as AdminController
+    participant SR as SubmissionRepository
 
     U->>AC: getUserLink(email<String>)
     activate AC
+    AC->>SR: findByUserEmail(email<String>)
+    activate SR
+    SR-->>AC: Submission
+    deactivate SR
     AC-->>U: link<String>
     deactivate AC
 ```
