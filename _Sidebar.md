@@ -12,10 +12,6 @@ Sidebar
    <li> <a href="https://github.com/amplimindcc/backend/wiki/Controllers#globalexceptionhandlerjump-to-code">GlobalExceptionHandler</a></li>
 </ul></details>
 
-[Exceptions](https://github.com/amplimindcc/backend/wiki/Exceptions)
-
-[Extensions](https://github.com/amplimindcc/backend/wiki/Extensions)
-
 <details><summary><a href="https://github.com/amplimindcc/backend/wiki/Models">Models</a></summary><ul>
   <li><a href="https://github.com/amplimindcc/backend/wiki/Models#invitetokenexpirationjump-to-code">InviteTokenExpiration</a></li>
   <li><a href="https://github.com/amplimindcc/backend/wiki/Models#projectjump-to-code">Project</a></li>
