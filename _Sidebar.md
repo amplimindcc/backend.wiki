@@ -38,4 +38,4 @@ Sidebar
   <li><a href="https://github.com/amplimindcc/backend/wiki/Services#submissionservicejump-to-code">User Service</a></li>
 </ul></details>
 
-[Utilities](https://github.com/amplimindcc/backend/wiki/Utils)
+[Utilities](https://github.com/amplimindcc/backend/wiki/Utilities)
