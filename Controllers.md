@@ -1067,9 +1067,5 @@ sequenceDiagram
 ```
 </details>
 
-### GlobalExceptionHandler(<a href="https://github.com/amplimindcc/backend/blob/main/src/main/kotlin/de/amplimind/codingchallenge/controller/exceptionhandler/GlobalExceptionHandler.kt">Jump to code</a>)
-
-todo
-
 ***
 Diagrams made with Mermaid
