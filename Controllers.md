@@ -665,26 +665,7 @@ sequenceDiagram
     AC-->U: List<SubmissionInfoResponseDTO>
 ```
 </details>
-<details><summary>
-path: "/v1/admin/submission/status/subscribe"
-</summary>
 
-```mermaid
-sequenceDiagram
-    actor U as User
-    participant AC as AdminController
-    participant SCL as SubmissionStatusChangedListener
-
-    U->>AC: subscribeToSubmissionStatus()
-    activate AC
-    AC->>SCL: addEmitter(emitter<SseEmitter>)
-    activate SCL
-    SCL-->AC: emitter<SseEmitter>
-    deactivate SCL
-    AC-->>U: emitter<SseEmitter>
-    deactivate AC
-```
-</details>
 
 ### AuthController(<a href="https://github.com/amplimindcc/backend/blob/main/src/main/kotlin/de/amplimind/codingchallenge/controller/AuthController.kt">Jump to code</a>)
 
